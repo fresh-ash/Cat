@@ -6,14 +6,12 @@ import com.mygdx.game.model.entity.Block;
 import com.mygdx.game.model.utils.Point;
 
 public class FreeBlockState extends BaseBlockState {
-
-
     public FreeBlockState(Block block) {
         super(block);
     }
 
     @Override
-    public void updateState() {
+    public void turn() {
         Point point = new Point(block.getCoordinates());
         point.setY(point.getY() - 1);
         if (!block.getBoard().isCellEmpty(point)){

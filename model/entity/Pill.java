@@ -7,14 +7,14 @@ import com.mygdx.game.interfaces.Updatable;
 import com.mygdx.game.model.Board;
 import com.mygdx.game.model.command.BaseCommand;
 import com.mygdx.game.model.utils.pill_states.FirstPillState;
-import com.mygdx.game.model.utils.pill_states.PillState;
+import com.mygdx.game.interfaces.IState;
 import com.mygdx.game.model.utils.Point;
 import com.mygdx.game.model.utils.pill_states.UnshowedPillState;
 
 public class Pill implements Controllable, Updatable, Rendered {
 
     Board board;
-    PillState state;
+    IState state;
     boolean showed;
     Block a,b;
 
@@ -27,7 +27,7 @@ public class Pill implements Controllable, Updatable, Rendered {
         this.a.setRelativeBlock(b);
         this.b.setRelativeBlock(a);
         this.showed = false;
-        this.state = new FirstPillState(this);
+    this.state = new FirstPillState(this);
     }
 
 
@@ -57,7 +57,7 @@ public class Pill implements Controllable, Updatable, Rendered {
         }
     }
 
-    public void changeState(PillState state){
+    public void changeState(IState state){
         this.state = state;
     }
 
@@ -165,7 +165,7 @@ public class Pill implements Controllable, Updatable, Rendered {
         this.showed = showed;
     }
 
-    public PillState getState() {
+    public IState getState() {
         return state;
     }
 
@@ -177,7 +177,7 @@ public class Pill implements Controllable, Updatable, Rendered {
         this.board = board;
     }
 
-    public void setState(PillState state) {
+    public void setState(IState state) {
         this.state = state;
     }
 

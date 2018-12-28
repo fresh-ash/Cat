@@ -6,7 +6,7 @@ import com.mygdx.game.interfaces.Movable;
 import com.mygdx.game.model.Board;
 import com.mygdx.game.model.Color;
 import com.mygdx.game.model.utils.Point;
-import com.mygdx.game.model.utils.block_states.BaseBlockState;
+import com.mygdx.game.interfaces.IState;
 import com.mygdx.game.model.utils.block_states.RelativeBlockState;
 
 public class Block extends BaseObject {
@@ -14,14 +14,14 @@ public class Block extends BaseObject {
     boolean isFree;
     Block relativeBlock;
     String fullImageName;
-    BaseBlockState state;
+    IState state;
 
 
     public Block(Point coordinates, boolean isFree, Board board) {
         super(coordinates, board);
         this.isFree = isFree;
         this.fullImageName = this.getImageName() + "Block";
-        this.state = new RelativeBlockState(this);
+    this.state = new RelativeBlockState(this);
     }
 
     public Block(Block block){
@@ -30,7 +30,7 @@ public class Block extends BaseObject {
         this.isFree = block.isFree();
         this.fullImageName = block.getFullImageName();
         this.relativeBlock = block.getRelativeBlock();
-        this.state = block.state;
+    this.state = block.state;
 
     }
 
@@ -41,7 +41,7 @@ public class Block extends BaseObject {
             this.board.getObjectManager().delFromRenderedObj(this);
         }
         else{
-            this.getState().updateState();
+            this.getState().turn();
             updateGraphic();
         }
     }
@@ -66,11 +66,11 @@ public class Block extends BaseObject {
     }
 
 
-    public BaseBlockState getState() {
+    public IState getState() {
         return state;
     }
 
-    public void setState(BaseBlockState state) {
+    public void setState(IState state) {
         this.state = state;
     }
 

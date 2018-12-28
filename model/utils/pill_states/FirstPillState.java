@@ -4,11 +4,9 @@ import com.mygdx.game.model.entity.Pill;
 import com.mygdx.game.model.utils.Point;
 
 
-public class FirstPillState extends PillState{
-
+public class FirstPillState extends PillState {
     public FirstPillState(Pill pill) {
         super(pill);
-
     }
 
     @Override
